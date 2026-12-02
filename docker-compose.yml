@@ -22,7 +22,7 @@ services:
   db-migrate:
     image: debrief-web:latest
     build:
-      context: ./web
+      context: .
       dockerfile: Dockerfile
     container_name: debrief-migrator
     command: ["node", "migrate.mjs"]
@@ -111,7 +111,7 @@ services:
   web:
     image: debrief-web:latest
     build:
-      context: ./web
+      context: .
       dockerfile: Dockerfile
     container_name: debrief-web
     restart: always
