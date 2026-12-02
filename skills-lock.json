@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
     "better-auth-best-practices": {
       "source": "better-auth/skills",
@@ -12,6 +12,15 @@
       "sourceType": "github",
       "skillPath": "skills/nuxt-ui/SKILL.md",
       "computedHash": "a8ed5a007283e0edfa15113e60a2c15063345a1b34876c29c7a5289a298f2928"
+    },
+    "maizzle": {
+      "source": "maizzle/framework",
+      "sourceType": "github",
+      "skillPath": "skills/maizzle/SKILL.md",
+      "computedHash": "8f43fc5ecec180ccfeb6151f924f49b591d2f05197939ac3859cb55697a29160",
+      "commit": "8defab66266dce468763d274ed872c48d56e13a5",
+      "ref": "master",
+      "installMode": "copy"
     }
   }
 }

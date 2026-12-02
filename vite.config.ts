@@ -47,6 +47,8 @@ export default defineConfig({
       "coverage/**",
       "playwright-report/**",
       "test-results/**",
+      ".agents/skills/**",
+      ".opencode/skills/**",
     ],
   },
 
@@ -56,6 +58,6 @@ export default defineConfig({
     semi: true,
     singleQuote: false,
     sortPackageJson: false,
-    ignorePatterns: [],
+    ignorePatterns: [".agents/skills/**", ".opencode/skills/**"],
   },
 });
