@@ -8,6 +8,7 @@ import type {
   RegistrationQuestion,
   RegistrationRole,
 } from "#shared/types/event";
+import { parseDate } from "@internationalized/date";
 import ExcelJS from "@zklogic/exceljs";
 
 defineRouteMeta({
@@ -154,6 +155,7 @@ export default defineEventHandler(async (event) => {
     { name: "Priezvisko", filterButton: true },
     { name: "Email", filterButton: true },
     { name: "Telefónne číslo", filterButton: true },
+    { name: "Dátum narodenia", filterButton: true },
     { name: "Ulica TB", filterButton: true },
     { name: "PSČ TB", filterButton: true },
     { name: "Obec TB", filterButton: true },
@@ -198,6 +200,10 @@ export default defineEventHandler(async (event) => {
     const surname = reg.user?.surname || reg.collectedDetails?.surname || "";
     const email = reg.user?.email || reg.collectedDetails?.email || "";
     const phone = reg.user?.phone || reg.collectedDetails?.phone || "";
+    const birthDate = reg.user?.birthDate || reg.collectedDetails?.birthDate;
+    const formattedBirthDate = birthDate
+      ? parseDate(birthDate.toString()).toDate("utc")
+      : null;
     const street = reg.user?.street || reg.collectedDetails?.street || "";
     const postalCode =
       reg.user?.postalCode || reg.collectedDetails?.postalCode || "";
@@ -264,6 +270,7 @@ export default defineEventHandler(async (event) => {
       surname,
       email,
       phone,
+      formattedBirthDate,
       street,
       postalCode,
       town,
