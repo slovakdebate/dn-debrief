@@ -11,6 +11,15 @@ import type {
 import { parseDate } from "@internationalized/date";
 import ExcelJS from "@zklogic/exceljs";
 
+function toExcelDate(value: string | Date | null | undefined): Date | null {
+  if (!value) return null;
+  try {
+    return parseDate(value.toString()).toDate("utc");
+  } catch {
+    return null;
+  }
+}
+
 defineRouteMeta({
   openAPI: {
     tags: ["Events"],
@@ -200,10 +209,9 @@ export default defineEventHandler(async (event) => {
     const surname = reg.user?.surname || reg.collectedDetails?.surname || "";
     const email = reg.user?.email || reg.collectedDetails?.email || "";
     const phone = reg.user?.phone || reg.collectedDetails?.phone || "";
-    const birthDate = reg.user?.birthDate || reg.collectedDetails?.birthDate;
-    const formattedBirthDate = birthDate
-      ? parseDate(birthDate.toString()).toDate("utc")
-      : null;
+    const formattedBirthDate = toExcelDate(
+      reg.user?.birthDate || reg.collectedDetails?.birthDate,
+    );
     const street = reg.user?.street || reg.collectedDetails?.street || "";
     const postalCode =
       reg.user?.postalCode || reg.collectedDetails?.postalCode || "";
