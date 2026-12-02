@@ -47,8 +47,8 @@ jobs:
       - name: Build and Push Container Image
         uses: docker/build-push-action@v7
         with:
-          context: ./web
-          file: web/Dockerfile
+          context: .
+          file: Dockerfile
           push: true
           tags: |
             ${{ env.IMAGE_NAME }}:latest
