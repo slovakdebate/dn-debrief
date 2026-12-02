@@ -8,7 +8,17 @@ import type {
   RegistrationQuestion,
   RegistrationRole,
 } from "#shared/types/event";
+import { parseDate } from "@internationalized/date";
 import ExcelJS from "@zklogic/exceljs";
+
+function toExcelDate(value: string | Date | null | undefined): Date | null {
+  if (!value) return null;
+  try {
+    return parseDate(value.toString()).toDate("utc");
+  } catch {
+    return null;
+  }
+}
 
 defineRouteMeta({
   openAPI: {
@@ -154,6 +164,7 @@ export default defineEventHandler(async (event) => {
     { name: "Priezvisko", filterButton: true },
     { name: "Email", filterButton: true },
     { name: "Telefónne číslo", filterButton: true },
+    { name: "Dátum narodenia", filterButton: true },
     { name: "Ulica TB", filterButton: true },
     { name: "PSČ TB", filterButton: true },
     { name: "Obec TB", filterButton: true },
@@ -198,6 +209,9 @@ export default defineEventHandler(async (event) => {
     const surname = reg.user?.surname || reg.collectedDetails?.surname || "";
     const email = reg.user?.email || reg.collectedDetails?.email || "";
     const phone = reg.user?.phone || reg.collectedDetails?.phone || "";
+    const formattedBirthDate = toExcelDate(
+      reg.user?.birthDate || reg.collectedDetails?.birthDate,
+    );
     const street = reg.user?.street || reg.collectedDetails?.street || "";
     const postalCode =
       reg.user?.postalCode || reg.collectedDetails?.postalCode || "";
@@ -264,6 +278,7 @@ export default defineEventHandler(async (event) => {
       surname,
       email,
       phone,
+      formattedBirthDate,
       street,
       postalCode,
       town,
