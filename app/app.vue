@@ -17,7 +17,7 @@ import Footer from "~/components/Footer.vue";
     </NuxtLayout>
     <Footer />
   </UApp>
-  <FairyLights />
+  <FairyLights class="z-100!" />
 </template>
 
 <style scoped>
