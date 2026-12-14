@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { FairyLights } from "fairy-lights/vue"; // fairy-lights:hang
 import { sk } from "#ui/locale";
 import Header from "~/components/Header.vue";
 import Footer from "~/components/Footer.vue";
@@ -16,6 +17,7 @@ import Footer from "~/components/Footer.vue";
     </NuxtLayout>
     <Footer />
   </UApp>
+  <FairyLights />
 </template>
 
 <style scoped>
